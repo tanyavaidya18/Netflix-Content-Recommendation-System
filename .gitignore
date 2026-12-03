@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Jupyter / editors / OS
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Generated model file (re-created automatically on first run)
+models/*.joblib
+
+# Streamlit local secrets
+.streamlit/secrets.toml
+# Additional exclusions
+.pytest_cache/
+.env
+dataset/*.csv

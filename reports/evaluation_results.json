@@ -1,0 +1,60 @@
+{
+  "similarity_analysis": {
+    "titles_evaluated": 8783,
+    "score_min": 0.2194765823375146,
+    "score_max": 1.0,
+    "all_scores_between_0_and_1": true,
+    "self_recommended_count": 0,
+    "rank1_score_mean": 0.8000036035074103,
+    "rank1_score_median": 0.7938850567370561,
+    "rank10_score_mean": 0.6748578313165988,
+    "rank10_score_median": 0.6361299657706974,
+    "rank10_score_min": 0.2194765823375146,
+    "lists_where_all_10_scores_identical": 198,
+    "lists_where_all_10_scores_identical_pct": 2.25,
+    "catalogue_coverage_titles": 7532,
+    "catalogue_coverage_pct": 85.76
+  },
+  "consistency_vs_random": {
+    "sample_size": 2000,
+    "same_type_rate_model": 0.9998,
+    "same_type_rate_random": 0.5773,
+    "genre_jaccard_model": 0.9189,
+    "genre_jaccard_random": 0.0922
+  },
+  "genre_holdout_test": {
+    "queries": 2000,
+    "precision_at_10_model": 0.3133,
+    "precision_at_10_random_baseline": 0.1463,
+    "lift_over_random": 2.14,
+    "hit_rate_at_10_model": 0.636,
+    "hit_rate_at_10_random_baseline": 0.6542,
+    "by_hidden_genre_prevalence": {
+      "rare_genre_under_2pct": {
+        "queries": 182,
+        "precision_at_10_model": 0.061,
+        "precision_at_10_random_baseline": 0.013,
+        "lift_over_random": 4.71,
+        "hit_rate_at_10_model": 0.2363,
+        "hit_rate_at_10_random_baseline": 0.1212
+      },
+      "medium_genre_2_to_10pct": {
+        "queries": 886,
+        "precision_at_10_model": 0.1857,
+        "precision_at_10_random_baseline": 0.0662,
+        "lift_over_random": 2.8,
+        "hit_rate_at_10_model": 0.4537,
+        "hit_rate_at_10_random_baseline": 0.4815
+      },
+      "common_genre_over_10pct": {
+        "queries": 932,
+        "precision_at_10_model": 0.4839,
+        "precision_at_10_random_baseline": 0.2484,
+        "lift_over_random": 1.95,
+        "hit_rate_at_10_model": 0.8873,
+        "hit_rate_at_10_random_baseline": 0.9224
+      }
+    }
+  },
+  "runtime_seconds": 109.7
+}

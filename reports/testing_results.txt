@@ -1,0 +1,106 @@
+========================================================================
+TEST 1 - Data preprocessing
+========================================================================
+[PASS] Raw dataset loads  -> 8790 rows, columns=['show_id', 'type', 'title', 'director', 'country', 'date_added', 'release_year', 'rating', 'duration', 'listed_in']
+[PASS] No exact duplicates remain
+[PASS] No duplicate title+type+year remain  -> removed 7 duplicates
+[PASS] Feature column has no NaN / empty values
+[PASS] Placeholder 'Not Given' no longer present in director/country
+[PASS] Title 'Unknown' (a real film) was NOT deleted
+[PASS] Raw dataset file is present (cleaning never overwrites it; the cleaned copy is saved separately as netflix_cleaned.csv)
+
+========================================================================
+TEST 2 - Model build, save and load
+========================================================================
+[PASS] TF-IDF matrix has one row per title  -> shape=(8783, 5191)
+[PASS] TF-IDF rows are unit length (so dot product = cosine)
+[PASS] Saved model reloads and gives identical recommendations
+[PASS] Recommendations are repeatable (same input -> same output)
+
+========================================================================
+TEST 3 - Recommendations for 9 real titles
+========================================================================
+[PASS] 'Ganglands': 10 unique results, not itself, scores in [0,1], sorted
+        selected: TV Show, 2021, Crime TV Shows, International TV Shows, TV Action & Adventure
+        #1 Crime Time (TV Show, 2017) score=0.879
+        #2 Lupin (TV Show, 2021) score=0.864
+        #3 Fatal Destiny (TV Show, 2016) score=0.821
+[PASS] 'Stranger Things': 10 unique results, not itself, scores in [0,1], sorted
+        selected: TV Show, 2019, TV Horror, TV Mysteries, TV Sci-Fi & Fantasy
+        #1 Nightflyers (TV Show, 2018) score=0.966
+        #2 Helix (TV Show, 2015) score=0.966
+        #3 Chilling Adventures of Sabrina (TV Show, 2020) score=0.961
+[PASS] 'Dick Johnson Is Dead': 10 unique results, not itself, scores in [0,1], sorted
+        selected: Movie, 2020, Documentaries
+        #1 Murder to Mercy: The Cyntoia Brown Story (Movie, 2020) score=0.618
+        #2 Surviving R. Kelly: The Impact (Movie, 2019) score=0.604
+        #3 Free to Play (Movie, 2014) score=0.604
+[PASS] 'Child's Play': 10 unique results, not itself, scores in [0,1], sorted
+        selected: Movie, 1988, Cult Movies, Horror Movies
+        #1 Hostel: Part III (Movie, 2011) score=0.744
+        #2 Candyman (Movie, 1992) score=0.728
+        #3 Killer Klowns from Outer Space (Movie, 1988) score=0.722
+[PASS] 'Naruto': 10 unique results, not itself, scores in [0,1], sorted
+        selected: TV Show, 2006, Anime Series, International TV Shows
+        #1 Bleach (TV Show, 2006) score=0.853
+        #2 Hunter X Hunter (2011) (TV Show, 2014) score=0.828
+        #3 The Seven Deadly Sins (TV Show, 2021) score=0.818
+[PASS] 'Bird Box': 10 unique results, not itself, scores in [0,1], sorted
+        selected: Movie, 2018, Dramas, Sci-Fi & Fantasy, Thrillers
+        #1 In the Shadow of the Moon (Movie, 2019) score=0.734
+        #2 Anon (Movie, 2018) score=0.722
+        #3 See You Yesterday (Movie, 2019) score=0.721
+[PASS] 'The Great British Baking Show': 10 unique results, not itself, scores in [0,1], sorted
+        selected: TV Show, 2021, British TV Shows, Reality TV
+        #1 Operation Gold Rush (TV Show, 2016) score=0.813
+        #2 The Great British Baking Show: Masterclass (TV Show, 2018) score=0.810
+        #3 21 Again (TV Show, 2019) score=0.784
+[PASS] 'Unknown': 10 unique results, not itself, scores in [0,1], sorted
+        selected: Movie, 2011, Action & Adventure, Thrillers
+        #1 Congo (Movie, 1995) score=0.612
+        #2 The Hateful Eight (Movie, 2015) score=0.568
+        #3 Good People (Movie, 2014) score=0.552
+[PASS] 'Pok?mon the Movie: I Choose You!': 10 unique results, not itself, scores in [0,1], sorted
+        selected: Movie, 2017, Anime Features, Children & Family Movies
+        #1 Pok?mon: Mewtwo Strikes Back - Evolution (Movie, 2019) score=0.910
+        #2 Pok?mon the Movie: Power of Us (Movie, 2018) score=0.803
+        #3 Yo-Kai Watch: The Movie (Movie, 2016) score=0.803
+
+========================================================================
+TEST 4 - Lookup and error handling
+========================================================================
+[PASS] Lookup is case-insensitive
+[PASS] Lookup ignores extra spaces
+[PASS] App drop-down label works as a lookup key
+[PASS] Invalid name 'This Movie Does Not Exist 12345' handled gracefully  -> message=''This Movie Does Not Exist 12345' was not found in the dataset.'
+[PASS] Invalid name '' handled gracefully  -> message='Please enter or select a title.'
+[PASS] Invalid name '   ' handled gracefully  -> message='Please enter or select a title.'
+[PASS] Invalid name None handled gracefully  -> message='Please enter or select a title.'
+[PASS] Invalid name 123 handled gracefully  -> message='Please enter or select a title.'
+[PASS] Typo 'Ganglandz' suggests 'Ganglands'  -> suggestions=['Ganglands', 'Strongland', 'Hangman', 'Badland', 'Mustang Island']
+
+========================================================================
+TEST 5 - Missing values must not crash anything
+========================================================================
+[PASS] Preprocessing + model build survive heavy missing data  -> 8790 -> 8763 rows (rows without a title are dropped)
+[PASS] No NaN in cleaned display columns
+[PASS] 100 random titles (many with missing values) all give valid recommendations
+
+========================================================================
+TEST 6 - Similarity scores across the whole catalogue (500 random titles)
+========================================================================
+[PASS] All scores valid (0..1) and 10 results each  -> min=0.3185, max=1.0000
+[PASS] Selected title never recommended to itself
+
+========================================================================
+TEST 7 - Streamlit application
+========================================================================
+2026-11-20 08:35:50.035 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+[PASS] App script runs without exceptions  -> []
+[PASS] Clicking 'Recommend' renders 10 recommendation cards
+[PASS] Misspelt title shows an error message in the app (no crash)  -> ["'Ganglandz' was not found in the dataset."]
+[PASS] Real Streamlit server starts and health check answers 'ok'  -> health=ok
+
+========================================================================
+SUMMARY: 38 passed, 0 failed, 38 checks in total
+========================================================================
